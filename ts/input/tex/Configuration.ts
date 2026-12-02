@@ -26,7 +26,7 @@ import { HandlerConfig, FallbackConfig } from './MapHandler.js';
 import { StackItemClass } from './StackItem.js';
 import { TagsClass } from './Tags.js';
 import { userOptions, defaultOptions, OptionList } from '../../util/Options.js';
-import { SubHandlers } from './MapHandler.js';
+import { MapHandler, SubHandlers } from './MapHandler.js';
 import { FunctionList } from '../../util/FunctionList.js';
 import { TeX } from '../tex.js';
 import { PrioritizedList } from '../../util/PrioritizedList.js';
@@ -85,6 +85,7 @@ export class Configuration {
       [ConfigurationType.CONFIG]?: ProtoProcessor<ConfigMethod>;
       [ConfigurationType.PRIORITY]?: number;
       [ConfigurationType.PARSER]?: string;
+      [ConfigurationType.DOMAIN]?: string;
     } = {}
   ): Configuration {
     const priority = config.priority ?? PrioritizedList.DEFAULTPRIORITY;
@@ -112,7 +113,8 @@ export class Configuration {
       init,
       conf,
       priority,
-      parser
+      parser,
+      config[ConfigurationType.DOMAIN] || ''
     );
   }
 
@@ -137,6 +139,7 @@ export class Configuration {
    *  _config_ config method and optionally its priority.
    *  _priority_ default priority of the configuration.
    *  _parser_ the name of the parser that this configuration targets.
+   *  _domain_ the semantic domain of this configuration.
    * @returns {Configuration} The newly generated configuration.
    */
   public static create(
@@ -154,6 +157,7 @@ export class Configuration {
       [ConfigurationType.CONFIG]?: ProtoProcessor<ConfigMethod>;
       [ConfigurationType.PRIORITY]?: number;
       [ConfigurationType.PARSER]?: string;
+      [ConfigurationType.DOMAIN]?: string;
     } = {}
   ): Configuration {
     const configuration = Configuration._create(name, config);
@@ -182,6 +186,7 @@ export class Configuration {
       [ConfigurationType.CONFIG]?: ProtoProcessor<ConfigMethod>;
       [ConfigurationType.PRIORITY]?: number;
       [ConfigurationType.PARSER]?: string;
+      [ConfigurationType.DOMAIN]?: string;
     } = {}
   ): Configuration {
     return Configuration._create('', config);
@@ -203,6 +208,7 @@ export class Configuration {
    * @param {Processor<ConfigMethod>} configMethod config method and optionally its priority.
    * @param {number} priority default priority of the configuration.
    * @param {string} parser the name of the parser that this configuration targets.
+   * @param {string} domain the semantic domain of this configuration.
    * @class
    */
   private constructor(
@@ -218,7 +224,8 @@ export class Configuration {
     readonly initMethod: Processor<InitMethod> = null,
     readonly configMethod: Processor<ConfigMethod> = null,
     public priority: number,
-    readonly parser: string
+    readonly parser: string,
+    readonly domain: string = ''
   ) {
     this.handler = Object.assign(
       {
@@ -229,6 +236,14 @@ export class Configuration {
       },
       handler
     );
+    if (domain) {
+      for (const name of Object.values(handler).flat()) {
+        const map = MapHandler.getMap(name);
+        if (map) {
+          map.domain = domain;
+        }
+      }
+    }
   }
 
   /**

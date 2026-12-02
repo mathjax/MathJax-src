@@ -70,4 +70,5 @@ export const PhysicsConfiguration = Configuration.create('physics', {
     [AutoOpen.prototype.kind]: AutoOpen,
   },
   [ConfigurationType.OPTIONS]: options,
+  [ConfigurationType.DOMAIN]: 'physics',
 });

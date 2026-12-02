@@ -176,4 +176,5 @@ export const MhchemConfiguration = Configuration.create('mhchem', {
   [ConfigurationType.HANDLER]: {
     [HandlerType.MACRO]: ['mhchem', 'mhchem-chars'],
   },
+  [ConfigurationType.DOMAIN]: 'chemistry'
 });

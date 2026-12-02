@@ -53,6 +53,11 @@ export interface TokenMap {
   parser: ParseMethod;
 
   /**
+   * @returns {string} The semantic domain of the map.
+   */
+  domain: string;
+
+  /**
    * @param {string} token A token to parse.
    * @returns {boolean} True if the token map applies to the token.
    */
@@ -85,6 +90,11 @@ export function parseResult(result: ParseResult): ParseResult {
  * @template T
  */
 export abstract class AbstractTokenMap<T> implements TokenMap {
+  /**
+   * @override
+   */
+  public domain: string = '';
+
   /**
    * @class
    * @implements {TokenMap}
@@ -318,7 +328,9 @@ export class MacroMap extends AbstractParseMap<Macro> {
     if (!macro || !parser) {
       return null;
     }
-    return parseResult(parser(env, macro.token, ...macro.args));
+    let parsed = parser(env, macro.token, ...macro.args);
+    let result = parseResult(parsed);
+    return result;
   }
 }
 
@@ -340,9 +352,11 @@ export class CommandMap extends MacroMap {
     }
     const saveCommand = env.currentCS;
     env.currentCS = '\\' + token;
-    const result = parser(env, '\\' + macro.token, ...macro.args);
+    const parsed = parser(env, '\\' + macro.token, ...macro.args);
     env.currentCS = saveCommand;
-    return parseResult(result);
+    let result = parseResult(parsed);
+    env.stack.env['domain'] = this.domain;
+    return result;
   }
 }
 
@@ -382,6 +396,8 @@ export class EnvironmentMap extends MacroMap {
     if (!macro || !envParser) {
       return null;
     }
-    return parseResult(this.parser(env, macro.token, envParser, macro.args));
+    let result = parseResult(this.parser(env, macro.token, envParser, macro.args));
+    env.stack.env['domain'] = this.domain;
+    return result;
   }
 }
