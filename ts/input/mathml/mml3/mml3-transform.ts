@@ -683,11 +683,13 @@ function mstack1(node: XElement, p: number, ctx: Context): Row[] {
       return [msline(node, p, ctx)];
     case 'mscarries':
       return [mscarries(node, p, ctx)];
+    case 'none':
+      node = null;
   }
   return [
     {
       l: ctx.align === 'left' ? p : 1 + p,
-      cells: [el('mtd', {}, apply(node))],
+      cells: [el('mtd', {}, node ? apply(node) : [])],
     },
   ];
 }
