@@ -611,8 +611,9 @@ function carried(cell: XElement, cy?: XElement): XNode[] {
   const kids = cy ? elements(cy) : [];
   const crossout = cy?.attrs.crossout;
   const inner = elements(cell);
+  const pad = crossout.match(/diagonal/) ? '0' : '.1em';
   const b: XNode[] = crossout
-    ? [el('menclose', { notation: crossout }, inner)]
+    ? [el('menclose', { notation: crossout, 'data-padding': pad }, inner)]
     : inner;
   if (!kids.length || hasChild(cy, 'none')) return b;
   const location = cy?.attrs.location;
