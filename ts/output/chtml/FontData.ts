@@ -227,6 +227,8 @@ export class ChtmlFontData extends FontData<
     prefix: string = ''
   ) {
     super.addExtension(data, prefix);
+    const dynamicFont = this.dynamicExtensions.get(data.name);
+    dynamicFont.fontURL = data.fontURL;
     if (data.fonts) {
       this.addDynamicFontCss(this.defaultStyles, data.fonts, data.fontURL);
     }
@@ -240,12 +242,15 @@ export class ChtmlFontData extends FontData<
     prefix: string = ''
   ): string[] {
     super.addExtension(data, prefix);
+    const CLASS = this.constructor as typeof ChtmlFontData;
+    const dynamicFont = CLASS.dynamicExtensions.get(data.name);
+    dynamicFont.fontURL = data.fontURL;
     if (!data.fonts || !this.options.adaptiveCSS) {
       return [];
     }
     const css = {};
     const styles = new StyleJsonSheet();
-    (this.constructor as typeof ChtmlFontData).addDynamicFontCss(
+    CLASS.addDynamicFontCss(
       css,
       data.fonts,
       data.fontURL

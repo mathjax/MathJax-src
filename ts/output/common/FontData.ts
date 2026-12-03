@@ -314,6 +314,7 @@ export type DynamicFile = {
   setup: DynamicSetup;            // setup function to call to add the characters to the font
   promise: Promise<void>;         // promise for when the file is loaded
   failed: boolean;                // true when loading has failed
+  remove?: boolean;               // true when this entry has triggered a load and should be removed
 };
 
 /**
@@ -330,6 +331,7 @@ export type DynamicFont = {
   files: DynamicFileList;
   sizeN: number;
   stretchN: number;
+  fontURL?: string;
 };
 
 /**
@@ -850,7 +852,7 @@ export class FontData<
     const files = extension ? data.files : this.dynamicFiles;
     files[file].setup = (font) => {
       Object.keys(variants).forEach((name) =>
-        font.defineChars(name, variants[name])
+        font.defineDynamicChars(name, variants[name])
       );
       font.defineDelimiters(delimiters);
       if (extension) {
@@ -861,8 +863,8 @@ export class FontData<
           data.stretchN
         );
       }
-      if (fonts) {
-        font.addDynamicFontCss(fonts);
+      if (fonts && data) {
+        font.addDynamicFontCss(fonts, data.fontURL);
       }
     };
   }
@@ -981,22 +983,22 @@ export class FontData<
     this.cssFamilyPrefix = CLASS.defaultCssFamilyPrefix;
     this.createVariants(CLASS.defaultVariants);
     this.defineDelimiters(CLASS.defaultDelimiters as DelimiterMap<D>);
-    Object.keys(CLASS.defaultChars).forEach((name) =>
-      this.defineChars(name, CLASS.defaultChars[name] as CharMap<C>)
-    );
     Object.keys(CLASS.defaultVariantDelimiters).forEach((name) =>
       this.defineDelimiters(
         CLASS.defaultVariantDelimiters[name] as DelimiterMap<D>,
         name
       )
     );
+    this.defineDynamicCharData(CLASS.dynamicFiles);
+    Object.keys(CLASS.defaultChars).forEach((name) =>
+      this.defineChars(name, CLASS.defaultChars[name] as CharMap<C>)
+    );
+    CLASS.dynamicExtensions.forEach((data) =>
+      this.defineDynamicCharData(data.files)
+    );
     this.defineRemap('accent', CLASS.defaultAccentMap);
     this.defineRemap('mo', CLASS.defaultMoMap);
     this.defineRemap('mn', CLASS.defaultMnMap);
-    this.defineDynamicCharacters(CLASS.dynamicFiles);
-    CLASS.dynamicExtensions.forEach((data) =>
-      this.defineDynamicCharacters(data.files)
-    );
   }
 
   /**
@@ -1017,17 +1019,16 @@ export class FontData<
     data: FontExtensionData<C, D>,
     prefix: string = ''
   ): string[] {
-    const jax = (
-      this.constructor as typeof FontData<C, V, D>
-    ).JAX.toLowerCase();
+    const CLASS = this.CLASS;
+    const jax = CLASS.JAX.toLowerCase();
     const dynamicFont = {
       name: data.name,
       prefix: prefix || `[${data.name}-extension]/${jax}/dynamic`,
-      files: this.CLASS.defineDynamicFiles(data.ranges, prefix),
+      files: CLASS.defineDynamicFiles(data.ranges, prefix),
       sizeN: this.sizeVariants.length,
       stretchN: this.stretchVariants.length,
     };
-    this.CLASS.dynamicExtensions.set(data.name, dynamicFont);
+    CLASS.dynamicExtensions.set(data.name, dynamicFont);
 
     defaultOptions(this.options, data.options || {});
     defaultOptions(this.params, data.parameters || {});
@@ -1044,7 +1045,7 @@ export class FontData<
       this.defineDelimiters(
         mergeOptions({ delimiters: {} }, 'delimiters', data.delimiters)
       );
-      this.CLASS.adjustDelimiters(
+      CLASS.adjustDelimiters(
         this.delimiters,
         Object.keys(data.delimiters),
         dynamicFont.sizeN,
@@ -1057,7 +1058,7 @@ export class FontData<
           mergeOptions({ delimiters: {} }, 'delimiters', delims),
           name
         );
-        this.CLASS.adjustDelimiters(
+        CLASS.adjustDelimiters(
           this.variant[name].delims,
           Object.keys(delims),
           dynamicFont.sizeN,
@@ -1072,7 +1073,7 @@ export class FontData<
     this.defineRemap('mo', data.moMap);
     this.defineRemap('mn', data.mnMap);
     if (data.ranges) {
-      this.defineDynamicCharacters(dynamicFont.files);
+      this.defineDynamicCharData(dynamicFont.files);
     }
     return [];
   }
@@ -1207,7 +1208,7 @@ export class FontData<
   /**
    * Defines new character data in a given variant
    *  (We use Object.assign() here rather than the spread operator since
-   *  the character maps are objeccts with prototypes, and we don't
+   *  the character maps are objects with prototypes, and we don't
    *  want to loose those by doing {...chars} or something similar.)
    *
    * @param {string} name    The variant for these characters
@@ -1218,6 +1219,28 @@ export class FontData<
     Object.assign(variant.chars, chars);
     for (const link of variant.linked) {
       Object.assign(link[0], chars);
+    }
+  }
+
+  /**
+   * Defines new character data in a given variant, but only if they
+   * are marked for removal (which occurs when a dynamic font file
+   * needs to be loaded).
+   *
+   * @param {string} name    The variant for these characters
+   * @param {CharMap} chars  The characters to define
+   */
+  public defineDynamicChars(name: string, chars: CharMap<C>) {
+    const variant = this.variant[name];
+    for (const c of Object.keys(chars)) {
+      const n = parseInt(c);
+      const C = variant.chars[n];
+      if (!C || (!Array.isArray(C) && C.remove)) {
+        variant.chars[n] = chars[n];
+        for (const link of variant.linked) {
+          link[0][n] = chars[n];
+        }
+      }
     }
   }
 
@@ -1275,7 +1298,7 @@ export class FontData<
    *
    * @param {DynamicFileList[]} dynamicFiles   The data objects to process
    */
-  public defineDynamicCharacters(dynamicFiles: DynamicFileList) {
+  public defineDynamicCharData(dynamicFiles: DynamicFileList) {
     for (const file of Object.keys(dynamicFiles)) {
       const dynamic = dynamicFiles[file];
       for (const name of Object.keys(dynamic.variants)) {
@@ -1423,7 +1446,7 @@ export class FontData<
    * @param {string[]} _fonts   The IDs for the fonts to add CSS for
    * @param {string} _root      The root URL for the fonts (can be set by extensions)
    */
-  public addDynamicFontCss(_fonts: string[], _root?: string) {}
+  public addDynamicFontCss(_fonts: string[], _root: string) {}
 
   /**
    * @param {number} n         The delimiter character number whose data is desired
@@ -1488,7 +1511,11 @@ export class FontData<
     const char = this.variant[name].chars[n];
     if (char && !Array.isArray(char)) {
       const variant = this.variant[name];
-      this.deleteDef(variant.chars, n);
+      if (char.remove) {
+        this.deleteDef(variant.chars, n);
+        return this.getChar(name, n);
+      }
+      char.remove = true;
       variant.linked.forEach((link) => {
         delete link[0][n];
         delete link[1][n];
@@ -1498,7 +1525,6 @@ export class FontData<
         return this.getChar(name, n);
       }
       mathjax.retryAfter(this.loadDynamicFile(char));
-      return null;
     }
     return char as CharDataArray<C>;
   }
