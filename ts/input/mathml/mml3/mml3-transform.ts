@@ -265,11 +265,16 @@ export function toDOM<N, T, D>(
  */
 function apply(node: XNode): XNode[] {
   if (!isEl(node)) return [node];
+  let result;
   switch (node.name) {
     case 'mstack':
-      return mstack(node);
+      result = mstack(node) as XElement[];
+      result[0].attrs['data-mjx-semantics'] = 'mstack';
+      return result;
     case 'mlongdiv':
-      return mlongdiv(node);
+      result = mlongdiv(node) as XElement[];
+      result[0].attrs['data-mjx-semantics'] = 'mlongdiv';
+      return result;
   }
   if (node.attrs.dir === 'rtl') {
     return rtl(node);
@@ -357,6 +362,7 @@ function rtl(node: XNode): XNode[] {
     return [RTL_TEXT.get(node) ?? node];
   }
   const kids = elements(node);
+  let result;
   switch (node.name) {
     case 'mfrac':
       if (node.attrs.bevelled === 'true') {
@@ -434,7 +440,9 @@ function rtl(node: XNode): XNode[] {
       return [rtlMultiscripts(kids)];
     case 'mlongdiv':
     case 'mstack':
-      return [el('mrow', { dir: 'ltr' }, apply(node))];
+      result = el('mrow', { dir: 'ltr' }, apply(node));
+      result.attrs['data-mjx-semantics'] = node.name;
+      return [result];
     case 'menclose':
       if (node.attrs.notation === 'madruwb') {
         return [
