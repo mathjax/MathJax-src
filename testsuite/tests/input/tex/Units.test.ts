@@ -31,6 +31,10 @@ describe('Units', () => {
     expect(tex2mml('\\nicefrac{1}{2}')).toMatchSnapshot();
   });
 
+  test('Nicefrac with variables', () => {
+    expect(tex2mml('\\nicefrac{a}{b}')).toMatchSnapshot();
+  });
+
   test('Nicefrac with font', () => {
     expect(tex2mml('\\nicefrac[\\mathsf]{1}{2}')).toMatchSnapshot();
   });

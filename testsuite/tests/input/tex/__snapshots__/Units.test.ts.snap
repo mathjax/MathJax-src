@@ -3,10 +3,10 @@
 exports[`Units Nicefrac 1`] = `
 "<math xmlns="http://www.w3.org/1998/Math/MathML" data-latex="\\nicefrac{1}{2}" display="block">
   <mfrac bevelled="true" data-latex="\\nicefrac{1}{2}">
-    <mrow data-mjx-texclass="ORD" data-latex="\\mathrm{1}">
+    <mrow data-mjx-texclass="ORD" data-latex="{1}">
       <mn data-latex="1">1</mn>
     </mrow>
-    <mrow data-mjx-texclass="ORD" data-latex="\\mathrm{2}">
+    <mrow data-mjx-texclass="ORD" data-latex="{2}">
       <mn data-latex="2">2</mn>
     </mrow>
   </mfrac>
@@ -21,6 +21,19 @@ exports[`Units Nicefrac with font 1`] = `
     </mrow>
     <mrow data-mjx-texclass="ORD" data-latex="\\mathsf{2}">
       <mn mathvariant="sans-serif" data-latex="2">2</mn>
+    </mrow>
+  </mfrac>
+</math>"
+`;
+
+exports[`Units Nicefrac with variables 1`] = `
+"<math xmlns="http://www.w3.org/1998/Math/MathML" data-latex="\\nicefrac{a}{b}" display="block">
+  <mfrac bevelled="true" data-latex="\\nicefrac{a}{b}">
+    <mrow data-mjx-texclass="ORD" data-latex="{a}">
+      <mi data-latex="a">a</mi>
+    </mrow>
+    <mrow data-mjx-texclass="ORD" data-latex="{b}">
+      <mi data-latex="b">b</mi>
     </mrow>
   </mfrac>
 </math>"
@@ -114,10 +127,10 @@ exports[`Units loose ugly Unitfrac with value 1`] = `
 exports[`Units loose ugly nicefrac 1`] = `
 "<math xmlns="http://www.w3.org/1998/Math/MathML" data-latex="\\nicefrac{1}{2}" display="block">
   <mfrac data-latex="\\nicefrac{1}{2}">
-    <mrow data-mjx-texclass="ORD" data-latex="\\mathrm{1}">
+    <mrow data-mjx-texclass="ORD" data-latex="{1}">
       <mn data-latex="1">1</mn>
     </mrow>
-    <mrow data-mjx-texclass="ORD" data-latex="\\mathrm{2}">
+    <mrow data-mjx-texclass="ORD" data-latex="{2}">
       <mn data-latex="2">2</mn>
     </mrow>
   </mfrac>
