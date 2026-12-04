@@ -1913,18 +1913,16 @@ export class Menu {
    */
   public languageSubmenu(): object[] {
     return [
-      ...(locales as [string, string, boolean][]).map(
-        ([locale, name, speechOnly]) => {
+      ...(locales as [string, string][]).map(
+        ([locale, name]) => {
           return {
             type: 'radio',
             id: locale,
-            content: `${speechOnly ? '\u2022 ' : ''}${name} (${locale})`,
+            content: `${name} (${locale})`,
             variable: 'locale',
           };
         }
-      ),
-      this.rule(),
-      this.label('Label/SpeechOnly'),
+      )
     ];
   }
 

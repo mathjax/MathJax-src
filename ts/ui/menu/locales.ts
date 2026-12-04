@@ -22,17 +22,17 @@
  */
 
 export const locales = [
-  ['af', 'Africaans', true],
-  ['nb', 'Bokm\u{00e5}l', true],
-  ['ca', 'Catal\u00e0', true],
-  ['da', 'Dansk', true],
+  ['af', 'Africaans'],
+  ['nb', 'Bokm\u{00e5}l'],
+  ['ca', 'Catal\u00e0'],
+  ['da', 'Dansk'],
   ['de', 'Deutsch'],
   ['en', 'English'],
-  ['es', 'Espa\u{00f1}ol', true],
-  ['fr', 'Fran\u{00e7}ais', true],
-  ['hi', '\u0939\u093f\u0902\u0926\u0940', true],
-  ['it', 'Italiano', true],
-  ['ko', '\ud55c\uad6d\uc5b4', true],
-  ['nn', 'Nynorsk', true],
-  ['sv', 'Svenska', true],
+  ['es', 'Espa\u{00f1}ol'],
+  ['fr', 'Fran\u{00e7}ais'],
+  ['hi', '\u0939\u093f\u0902\u0926\u0940'],
+  ['it', 'Italiano'],
+  ['ko', '\ud55c\uad6d\uc5b4'],
+  ['nn', 'Nynorsk'],
+  ['sv', 'Svenska'],
 ];
