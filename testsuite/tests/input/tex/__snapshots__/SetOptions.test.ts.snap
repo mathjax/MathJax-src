@@ -11,11 +11,11 @@ exports[`Setoptions Require Require 1`] = `
 exports[`Setoptions Require Require with option 1`] = `
 "<math xmlns="http://www.w3.org/1998/Math/MathML" data-latex="\\require[ugly=true]{units} \\nicefrac{a}{b}" display="block">
   <mfrac data-latex="\\Require{units}\\setOptions[units]{ugly=true} \\nicefrac{a}{b}">
-    <mrow data-mjx-texclass="ORD" data-latex="\\mathrm{a}">
-      <mi mathvariant="normal" data-latex="a">a</mi>
+    <mrow data-mjx-texclass="ORD" data-latex="{a}">
+      <mi data-latex="a">a</mi>
     </mrow>
-    <mrow data-mjx-texclass="ORD" data-latex="\\mathrm{b}">
-      <mi mathvariant="normal" data-latex="b">b</mi>
+    <mrow data-mjx-texclass="ORD" data-latex="{b}">
+      <mi data-latex="b">b</mi>
     </mrow>
   </mfrac>
 </math>"
