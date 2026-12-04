@@ -31,9 +31,6 @@ exports[`Mml3 Example 1 1`] = `
           <menclose notation="bottom">
             <mpadded depth=".1em" height=".8em" width=".8em">
               <mspace width=".15em"></mspace>
-              <merror data-mjx-message="none must be a child of mmultiscripts" title="none must be a child of mmultiscripts">
-                <mtext>none</mtext>
-              </merror>
             </mpadded>
           </menclose>
         </mpadded>
@@ -77,7 +74,7 @@ exports[`Mml3 Example 2 1`] = `
       </mtd>
       <mtd>
         <mover>
-          <menclose notation="updiagonalstrike">
+          <menclose notation="updiagonalstrike" data-padding="0">
             <mn>3</mn>
           </menclose>
           <mpadded width="0em" lspace="-0.5width">
@@ -244,9 +241,6 @@ exports[`Mml3 Example 3 1`] = `
           <menclose notation="bottom">
             <mpadded depth=".1em" height=".8em" width=".8em">
               <mspace width=".15em"></mspace>
-              <merror data-mjx-message="none must be a child of mmultiscripts" title="none must be a child of mmultiscripts">
-                <mtext>none</mtext>
-              </merror>
             </mpadded>
           </menclose>
         </mpadded>
@@ -819,18 +813,10 @@ exports[`Mml3 Example 7 1`] = `
       <mtd>
         <mo>.</mo>
       </mtd>
-      <mtd>
-        <mrow></mrow>
-      </mtd>
-      <mtd>
-        <mrow></mrow>
-      </mtd>
-      <mtd>
-        <mrow></mrow>
-      </mtd>
-      <mtd>
-        <mrow></mrow>
-      </mtd>
+      <mtd></mtd>
+      <mtd></mtd>
+      <mtd></mtd>
+      <mtd></mtd>
       <mtd>
         <mo>.</mo>
       </mtd>
@@ -1011,7 +997,7 @@ exports[`Mml3 Example 9 1`] = `
       </mtd>
       <mtd>
         <mover>
-          <menclose notation="updiagonalstrike">
+          <menclose notation="updiagonalstrike" data-padding="0">
             <mn>3</mn>
           </menclose>
           <mpadded width="0em" lspace="-0.5width">
@@ -1021,7 +1007,7 @@ exports[`Mml3 Example 9 1`] = `
       </mtd>
       <mtd>
         <mover>
-          <menclose notation="updiagonalstrike">
+          <menclose notation="updiagonalstrike" data-padding="0">
             <mn>2</mn>
           </menclose>
           <mpadded width="0em" lspace="-0.5width">
@@ -1030,7 +1016,7 @@ exports[`Mml3 Example 9 1`] = `
         </mover>
       </mtd>
       <mtd>
-        <menclose notation="updiagonalstrike">
+        <menclose notation="updiagonalstrike" data-padding="0">
           <mn>7</mn>
         </menclose>
       </mtd>
@@ -1152,9 +1138,6 @@ exports[`Mml3 Example 10 1`] = `
           <menclose notation="bottom">
             <mpadded depth=".1em" height=".8em" width=".8em">
               <mspace width=".15em"></mspace>
-              <merror data-mjx-message="none must be a child of mmultiscripts" title="none must be a child of mmultiscripts">
-                <mtext>none</mtext>
-              </merror>
             </mpadded>
           </menclose>
         </mpadded>
@@ -1262,7 +1245,7 @@ exports[`Mml3 Example 12 1`] = `
       </mtd>
       <mtd>
         <mover>
-          <menclose notation="updiagonalstrike">
+          <menclose notation="updiagonalstrike" data-padding="0">
             <mn>3</mn>
           </menclose>
           <mpadded width="0em" lspace="-0.5width">
@@ -1272,7 +1255,7 @@ exports[`Mml3 Example 12 1`] = `
       </mtd>
       <mtd>
         <mover>
-          <menclose notation="updiagonalstrike">
+          <menclose notation="updiagonalstrike" data-padding="0">
             <mn>2</mn>
           </menclose>
           <mpadded width="0em" lspace="-0.5width">
@@ -1281,7 +1264,7 @@ exports[`Mml3 Example 12 1`] = `
         </mover>
       </mtd>
       <mtd>
-        <menclose notation="none">
+        <menclose notation="none" data-padding=".1em">
           <mn>7</mn>
         </menclose>
       </mtd>
@@ -1386,7 +1369,7 @@ exports[`Mml3 Example 13 1`] = `
       </mtd>
       <mtd>
         <mover>
-          <menclose notation="updiagonalstrike">
+          <menclose notation="updiagonalstrike" data-padding="0">
             <mn>3</mn>
           </menclose>
           <mpadded width="0em" lspace="-0.5width">
@@ -1499,7 +1482,7 @@ exports[`Mml3 Example 14 1`] = `
   <mtable columnspacing="0em" rowspacing="0em">
     <mtr>
       <mtd>
-        <menclose notation="updiagonalstrike">
+        <menclose notation="updiagonalstrike" data-padding="0">
           <mn>5</mn>
         </menclose>
       </mtd>
@@ -2222,18 +2205,10 @@ exports[`Mml3 Example 20 1`] = `
       <mtd>
         <mo>.</mo>
       </mtd>
-      <mtd>
-        <mrow></mrow>
-      </mtd>
-      <mtd>
-        <mrow></mrow>
-      </mtd>
-      <mtd>
-        <mrow></mrow>
-      </mtd>
-      <mtd>
-        <mrow></mrow>
-      </mtd>
+      <mtd></mtd>
+      <mtd></mtd>
+      <mtd></mtd>
+      <mtd></mtd>
       <mtd>
         <mo>.</mo>
       </mtd>
@@ -3379,9 +3354,6 @@ exports[`Mml3 Example 38 1`] = `
           <menclose notation="bottom">
             <mpadded depth=".1em" height=".8em" width=".8em">
               <mspace width=".15em"></mspace>
-              <merror data-mjx-message="none must be a child of mmultiscripts" title="none must be a child of mmultiscripts">
-                <mtext>none</mtext>
-              </merror>
             </mpadded>
           </menclose>
         </mpadded>
@@ -4529,7 +4501,7 @@ exports[`Mml3 Example 72 1`] = `
       </mtd>
       <mtd>
         <mover>
-          <menclose notation="none">
+          <menclose notation="none" data-padding=".1em">
             <mn>3</mn>
           </menclose>
           <mpadded width="0em" lspace="-0.5width">
@@ -4554,7 +4526,7 @@ exports[`Mml3 Example 73 1`] = `
       </mtd>
       <mtd>
         <msup>
-          <menclose notation="updiagonalstrike">
+          <menclose notation="updiagonalstrike" data-padding="0">
             <mn>3</mn>
           </menclose>
           <mpadded width="0em">
@@ -4579,7 +4551,7 @@ exports[`Mml3 Example 74 1`] = `
       </mtd>
       <mtd>
         <mmultiscripts>
-          <menclose notation="downdiagonalstrike">
+          <menclose notation="downdiagonalstrike" data-padding="0">
             <mn>3</mn>
           </menclose>
           <mprescripts></mprescripts>
@@ -4606,7 +4578,7 @@ exports[`Mml3 Example 75 1`] = `
       </mtd>
       <mtd>
         <mover>
-          <menclose notation="verticalstrike">
+          <menclose notation="verticalstrike" data-padding=".1em">
             <mn>3</mn>
           </menclose>
           <mpadded width="0em" lspace="-0.5width">
@@ -4631,7 +4603,7 @@ exports[`Mml3 Example 76 1`] = `
       </mtd>
       <mtd>
         <msup>
-          <menclose notation="horizontalstrike">
+          <menclose notation="horizontalstrike" data-padding=".1em">
             <mn>3</mn>
           </menclose>
           <mpadded width="0em">
@@ -4656,7 +4628,7 @@ exports[`Mml3 Example 77 1`] = `
       </mtd>
       <mtd>
         <mmultiscripts>
-          <menclose notation="downdiagonalstrike updiagonalstrike">
+          <menclose notation="downdiagonalstrike updiagonalstrike" data-padding="0">
             <mn>3</mn>
           </menclose>
           <mprescripts></mprescripts>
@@ -4680,7 +4652,7 @@ exports[`Mml3 Example 78 1`] = `
       </mtd>
       <mtd>
         <mover>
-          <menclose notation="verticalstrike horizontalstrike downdiagonalstrike updiagonalstrike">
+          <menclose notation="verticalstrike horizontalstrike downdiagonalstrike updiagonalstrike" data-padding="0">
             <mn>2</mn>
           </menclose>
           <mpadded width="0em" lspace="-0.5width">
@@ -4708,7 +4680,7 @@ exports[`Mml3 Example 79 1`] = `
       </mtd>
       <mtd>
         <mmultiscripts>
-          <menclose notation="  downdiagonalstrike    updiagonalstrike downdiagonalstrike ">
+          <menclose notation="  downdiagonalstrike    updiagonalstrike downdiagonalstrike " data-padding="0">
             <mn>3</mn>
           </menclose>
           <mprescripts></mprescripts>
@@ -5158,27 +5130,27 @@ exports[`Mml3 Example 88 1`] = `
   <mtable columnspacing="0em" rowspacing="0em">
     <mtr>
       <mtd>
-        <menclose notation="none">
+        <menclose notation="none" data-padding=".1em">
           <mo>+</mo>
         </menclose>
       </mtd>
       <mtd>
-        <menclose notation="updiagonalstrike">
+        <menclose notation="updiagonalstrike" data-padding="0">
           <mn>5</mn>
         </menclose>
       </mtd>
       <mtd>
-        <menclose notation="downdiagonalstrike">
+        <menclose notation="downdiagonalstrike" data-padding="0">
           <mn>6</mn>
         </menclose>
       </mtd>
       <mtd>
-        <menclose notation="verticalstrike">
+        <menclose notation="verticalstrike" data-padding=".1em">
           <mn>7</mn>
         </menclose>
       </mtd>
       <mtd>
-        <menclose notation="horizontalstrike">
+        <menclose notation="horizontalstrike" data-padding=".1em">
           <mn>8</mn>
         </menclose>
       </mtd>
