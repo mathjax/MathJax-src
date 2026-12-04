@@ -27,8 +27,6 @@ function mml3(mml: string): string {
   return visitor.visitTree(Array.from(doc.math as any[])[0].root);
 }
 
-beforeAll(() => {});
-
 describe('Mml3', () => {
   test('Example 1', () => {
     expect(
