@@ -444,7 +444,7 @@ export class LiteParser implements MinDOMParser<LiteDocument> {
       return attributes;
     }
     //
-    // Check for existance of xmlns attribute
+    // Check for existence of xmlns attribute
     //
     for (const { name } of attributes) {
       if (name === 'xmlns') {
