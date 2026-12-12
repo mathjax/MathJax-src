@@ -110,16 +110,17 @@ export class MmlMrow extends AbstractMmlNode {
   }
 
   /**
-   * @returns {number}  The number of non-spacelike child nodes
+   * @returns {boolean}  True if there is exactly one non-spacelike child, false otherwise
    */
-  public nonSpaceLength(): number {
-    let n = 0;
+  public hasOneNonSpace(): boolean {
+    let hasOne = false;
     for (const child of this.childNodes) {
       if (child && !child.isSpacelike) {
-        n++;
+        if (hasOne) return false;
+        hasOne = true;
       }
     }
-    return n;
+    return hasOne;
   }
 
   /**
