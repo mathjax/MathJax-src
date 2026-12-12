@@ -485,7 +485,7 @@ export class MmlMo extends AbstractMmlTokenNode {
     if (
       parent &&
       parent.isKind('mrow') &&
-      (parent as MmlMrow).nonSpaceLength() !== 1
+      !(parent as MmlMrow).hasOneNonSpace()
     ) {
       if ((parent as MmlMrow).firstNonSpace() === core) {
         return ['prefix', 'infix', 'postfix'];
