@@ -827,6 +827,10 @@ export class DraggableDialog {
     //
     // Check that it is a plain click not on the background
     //
+    if (!this.inDialog(event)) {
+      this.closeDialog(event);
+      return;
+    }
     if (
       event.buttons !== 1 ||
       event.shiftKey ||
@@ -834,10 +838,6 @@ export class DraggableDialog {
       event.altKey ||
       event.ctrlKey
     ) {
-      return;
-    }
-    if (!this.inDialog(event)) {
-      this.closeDialog(event);
       return;
     }
 
