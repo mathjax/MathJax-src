@@ -140,6 +140,7 @@ export const ChtmlMspace = (function <N, T, D>(): ChtmlMspaceClass<N, T, D> {
       let { w, h, d } = this.getBBox();
       if (w < 0) {
         this.adaptor.setStyle(chtml[0], 'marginRight', this.em(w));
+        this.adaptor.setStyle(chtml[0], 'display', 'inline');
         w = 0;
       }
       if (w && !this.breakCount) {
