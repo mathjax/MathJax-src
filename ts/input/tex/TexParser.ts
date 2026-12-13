@@ -270,6 +270,9 @@ export default class TexParser {
       return null;
     }
     const node = this.stack.Top().First;
+    if (this.stack.env['domain']) {
+      node.attributes.set('data-mjx-semantic', this.stack.env['domain']);
+    }
     const latex = this.trimTex(this.string);
     if (latex) {
       node.attributes.set(TexConstant.Attr.LATEX, latex);

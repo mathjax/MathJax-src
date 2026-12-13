@@ -47,4 +47,5 @@ export const BussproofsConfiguration = Configuration.create('bussproofs', {
     [makeBsprAttributes, 2],
     [balanceRules, 1],
   ],
+  [ConfigurationType.DOMAIN]: 'logic',
 });

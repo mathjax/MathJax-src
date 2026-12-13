@@ -34,5 +34,6 @@ export const BraketConfiguration = Configuration.create('braket', {
   [ConfigurationType.ITEMS]: {
     [BraketItem.prototype.kind]: BraketItem,
   },
+  [ConfigurationType.DOMAIN]: 'physics',
   [ConfigurationType.PRIORITY]: 3, // must come before base configuration
 });

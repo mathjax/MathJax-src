@@ -122,4 +122,5 @@ const options: UNITS_OPTIONS = {
 export const UnitsConfiguration = Configuration.create('units', {
   [ConfigurationType.HANDLER]: { [HandlerType.MACRO]: ['units'] },
   [ConfigurationType.OPTIONS]: options,
+  [ConfigurationType.DOMAIN]: 'units',
 });

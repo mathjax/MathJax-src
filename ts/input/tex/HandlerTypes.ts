@@ -34,6 +34,7 @@ export enum ConfigurationType {
   CONFIG = 'config',
   PRIORITY = 'priority',
   PARSER = 'parser',
+  DOMAIN = 'domain',
 }
 
 export enum HandlerType {
