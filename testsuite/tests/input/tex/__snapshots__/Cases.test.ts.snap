@@ -10,7 +10,7 @@ exports[`Cases Numcases 1`] = `
         <mtext data-latex="\\text{)}">)</mtext>
       </mtd>
       <mtd>
-        <mpadded height="0" depth="0" voffset="height">
+        <mpadded height="0" depth="0" voffset="1height">
           <mpadded height="0" depth="0" voffset="-1height">
             <mi data-latex="f">f</mi>
             <mo data-latex="(" stretchy="false">(</mo>
@@ -157,7 +157,7 @@ exports[`Cases Numcases with macro 1`] = `
         <mtext data-latex="\\text{)}">)</mtext>
       </mtd>
       <mtd>
-        <mpadded height="0" depth="0" voffset="height">
+        <mpadded height="0" depth="0" voffset="1height">
           <mpadded height="0" depth="0" voffset="-1height">
             <mi data-latex="A">A</mi>
             <mo data-latex="=">=</mo>
@@ -255,7 +255,7 @@ exports[`Cases numcases with explicit tag 1`] = `
         <mtext data-latex="\\text{)}">)</mtext>
       </mtd>
       <mtd>
-        <mpadded height="0" depth="0" voffset="height">
+        <mpadded height="0" depth="0" voffset="1height">
           <mpadded height="0" depth="0" voffset="-1height">
             <mi data-latex="A">A</mi>
             <mo data-latex="=">=</mo>
@@ -338,7 +338,7 @@ exports[`Cases subnumcases 1`] = `
         <mtext data-latex="\\text{)}">)</mtext>
       </mtd>
       <mtd>
-        <mpadded height="0" depth="0" voffset="height">
+        <mpadded height="0" depth="0" voffset="1height">
           <mpadded height="0" depth="0" voffset="-1height">
             <mi data-latex="f">f</mi>
             <mo data-latex="(" stretchy="false">(</mo>

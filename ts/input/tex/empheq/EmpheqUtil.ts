@@ -141,7 +141,7 @@ export const EmpheqUtil = {
           this.cellBlock(tex, ParseUtil.copyNode(table, parser), parser, env),
           this.topRowTable(table, parser),
         ],
-        { height: 0, depth: 0, voffset: 'height' }
+        { height: 0, depth: 0, voffset: '1height' }
       )
     );
   },
