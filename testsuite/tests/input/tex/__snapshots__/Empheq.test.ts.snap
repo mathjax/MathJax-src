@@ -232,7 +232,7 @@ exports[`Empheq Empheq Left 1`] = `
         <mtext data-latex="\\text{)}">)</mtext>
       </mtd>
       <mtd>
-        <mpadded height="0" depth="0" voffset="height">
+        <mpadded height="0" depth="0" voffset="1height">
           <mpadded height="0" depth="0" voffset="-1height">
             <mi data-latex="L">L</mi>
             <mo stretchy="false" data-latex="\\Rightarrow">&#x21D2;</mo>
@@ -355,7 +355,7 @@ exports[`Empheq Empheq Right 1`] = `
         </mstyle>
       </mtd>
       <mtd>
-        <mpadded height="0" depth="0" voffset="height">
+        <mpadded height="0" depth="0" voffset="1height">
           <mpadded height="0" depth="0" voffset="-1height">
             <mo stretchy="false" data-latex="\\Leftarrow">&#x21D0;</mo>
             <mi data-latex="R">R</mi>
@@ -461,7 +461,7 @@ exports[`Empheq Numcases  1`] = `
       </mtd>
       <mtd></mtd>
       <mtd>
-        <mpadded height="0" depth="0" voffset="height">
+        <mpadded height="0" depth="0" voffset="1height">
           <mpadded height="0" depth="0" voffset="-1height">
             <mi data-latex="x">x</mi>
             <mphantom>
@@ -573,7 +573,7 @@ exports[`Empheq Numcases empty left 1`] = `
   <mtable displaystyle="true" rowspacing=".5em" columnspacing="0em 100%" width="100%" data-array-padding="1em 1em" data-width-includes-label="true" columnalign="right center" data-latex="\\begin{multline}  \\end{empheq}">
     <mtr>
       <mtd>
-        <mpadded height="0" depth="0" voffset="height">
+        <mpadded height="0" depth="0" voffset="1height">
           <mpadded height="0" depth="0" voffset="-1height">
             <mi data-latex="x">x</mi>
             <mphantom>
@@ -599,7 +599,7 @@ exports[`Empheq Numcases empty right 1`] = `
   <mtable displaystyle="true" columnalign=" left" columnspacing=" 0em" rowspacing="3pt" data-break-align="" data-latex="\\begin{align}  \\end{empheq}">
     <mtr>
       <mtd>
-        <mpadded height="0" depth="0" voffset="height">
+        <mpadded height="0" depth="0" voffset="1height">
           <mpadded height="0" depth="0" voffset="-1height">
             <mi data-latex="x">x</mi>
             <mphantom>
@@ -630,7 +630,7 @@ exports[`Empheq Numcases with label 1`] = `
         <mtext data-latex="\\text{)}">)</mtext>
       </mtd>
       <mtd>
-        <mpadded height="0" depth="0" voffset="height">
+        <mpadded height="0" depth="0" voffset="1height">
           <mpadded height="0" depth="0" voffset="-1height">
             <mi data-latex="A">A</mi>
             <mo data-latex="=">=</mo>
