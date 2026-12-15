@@ -18,8 +18,8 @@ importers:
         specifier: ^1.0.0
         version: 1.0.0
       speech-rule-engine:
-        specifier: 5.0.0-rc.4
-        version: 5.0.0-rc.4
+        specifier: 5.0.0-rc.5
+        version: 5.0.0-rc.5
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -2160,8 +2160,8 @@ packages:
   spdx-license-ids@3.0.24:
     resolution: {integrity: sha512-cLS9TtWkIQFyLkJ3/5aFQAOHOSKTlOs/7WDut/XPSdjom1fJhUdkepeJAKXa9Y05+FabHd0sti+Et559vDtkpQ==}
 
-  speech-rule-engine@5.0.0-rc.4:
-    resolution: {integrity: sha512-3dFcH2QtQNhtvUUc09TxoaEK4WG03B9Z57krFG9jocrKykKGu35BhIkWr0vgEAxZZomEWkeluff69y/EbYzP4Q==}
+  speech-rule-engine@5.0.0-rc.5:
+    resolution: {integrity: sha512-dNj5VhgO7KS3UDw4vxYI7PFtwacEG9P4UHDFvM3LlQsDZ0j//TDe+aKdXN0QCG06F65pQS/9zZeOjt7Eqro2Ag==}
     hasBin: true
 
   sprintf-js@1.0.3:
@@ -4834,7 +4834,7 @@ snapshots:
 
   spdx-license-ids@3.0.24: {}
 
-  speech-rule-engine@5.0.0-rc.4:
+  speech-rule-engine@5.0.0-rc.5:
     dependencies:
       '@xmldom/xmldom': 0.9.12
       commander: 14.0.3
