@@ -648,7 +648,7 @@ export function ExplorerMathDocumentMixin<
       this.infoIcon = adaptor.node('mjx-help', {}, [
         adaptor.node(
           'svg',
-          { viewBox: '0 0 18 18', xmlns: SVGNS, 'aria-hidden': 'true' },
+          { viewbox: '0 0 18 18', xmlns: SVGNS, 'aria-hidden': 'true' },
           [
             adaptor.node('circle', { stroke: 'none' }, [], SVGNS),
             adaptor.node('circle', {}, [], SVGNS),
