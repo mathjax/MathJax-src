@@ -355,7 +355,7 @@ export const SvgMo = (function <N, T, D>(): SvgMoClass<N, T, D> {
         height: this.fixed(Y),
         y: this.fixed(B - D),
         x: this.fixed((W - w) / 2),
-        viewBox: [0, y, w, Y].map((x) => this.fixed(x)).join(' '),
+        viewbox: [0, y, w, Y].map((x) => this.fixed(x)).join(' '),
       });
       this.addGlyph(n, v, 0, 0, svg);
       const glyph = adaptor.lastChild(svg);
@@ -442,7 +442,7 @@ export const SvgMo = (function <N, T, D>(): SvgMoClass<N, T, D> {
         height: this.fixed(Y),
         x: this.fixed(x + L),
         y: this.fixed(D),
-        viewBox: [(s * w - X) / 2, D, X, Y].map((x) => this.fixed(x)).join(' '),
+        viewbox: [(s * w - X) / 2, D, X, Y].map((x) => this.fixed(x)).join(' '),
       });
       this.addGlyph(n, v, 0, 0, svg);
       const glyph = adaptor.lastChild(svg);

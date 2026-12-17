@@ -349,10 +349,10 @@ export class SVG<N, T, D> extends CommonOutputJax<
       adaptor.setAttribute(svg, 'width', pwidth);
       adaptor.setAttribute(
         svg,
-        'data-mjx-viewBox',
-        adaptor.getAttribute(svg, 'viewBox')
+        'data-mjx-viewbox',
+        adaptor.getAttribute(svg, 'viewbox')
       );
-      adaptor.removeAttribute(svg, 'viewBox');
+      adaptor.removeAttribute(svg, 'viewbox');
       const scale = this.fixed(
         wrapper.metrics.ex / (this.font.params.x_height * 1000),
         6
@@ -386,7 +386,7 @@ export class SVG<N, T, D> extends CommonOutputJax<
       transform: 'scale(1,-1)',
     }) as N;
     //
-    //  The svg element with its viewBox, size and alignment
+    //  The svg element with its viewbox, size and alignment
     //
     const adaptor = this.adaptor;
     const svg = adaptor.append(
@@ -400,7 +400,7 @@ export class SVG<N, T, D> extends CommonOutputJax<
           role: 'img',
           focusable: false,
           style: { 'vertical-align': this.ex(-d) },
-          viewBox: [
+          viewbox: [
             0,
             this.fixed(-h * 1000, 1),
             this.fixed(W * 1000, 1),
@@ -642,7 +642,7 @@ export class SVG<N, T, D> extends CommonOutputJax<
         height: '1ex',
         top: 0,
         left: 0,
-        viewBox: [0, 0, ex, ex].join(' '),
+        viewbox: [0, 0, ex, ex].join(' '),
       },
       [text]
     );
