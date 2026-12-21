@@ -198,7 +198,7 @@ export function ExplorerMathItemMixin<B extends Constructor<HTMLMATHITEM>>(
     public attachSpeech(document: ExplorerMathDocument) {
       super.attachSpeech(document);
       this.outputData.speechPromise
-        ?.then(() => this.explorers.speech.attachSpeech())
+        ?.then(() => this.explorers?.speech?.attachSpeech())
         ?.then(() => {
           if (this.explorers?.speech) {
             this.explorers.speech.restarted = this.refocus;
@@ -215,7 +215,7 @@ export function ExplorerMathItemMixin<B extends Constructor<HTMLMATHITEM>>(
      */
     public detachSpeech(document: ExplorerMathDocument) {
       super.detachSpeech(document);
-      this.explorers.speech.detachSpeech();
+      this.explorers?.speech?.detachSpeech();
     }
 
     /**
