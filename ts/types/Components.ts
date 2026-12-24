@@ -42,7 +42,7 @@ import type { HTML_DOM } from './dom/html.js';
 import type { STARTUP_TYPES } from '../components/startup.js';
 import type { LOADER_TYPES } from '../components/loader.js';
 
-import type { HTMLDOCUMENT_OPTIONS } from '../handlers/html/HTMLDocument.js';
+import type { HTMLDOCUMENT_OPTIONS, HTMLDocument } from '../handlers/html/HTMLDocument.js';
 import type { HTMLDOMSTRINGS_OPTIONS } from '../handlers/html/HTMLDomStrings.js';
 
 import type { TEX_OPTIONS } from '../input/tex.js';
@@ -223,11 +223,11 @@ export type COMPONENTS<DOM extends DOM_TYPES> = {
   'adaptors/jsdom': EMPTY_COMPONENT<'adaptors/jsdom'>;
   'adaptors/linkedom': EMPTY_COMPONENT<'adaptors/linkedom'>;
 
-  startup: STARTUP_TYPES<DOM> &
+  startup: (STARTUP_TYPES<DOM> &
     LOADER_TYPES &
     DOC_OPTIONS<HTMLDOCUMENT_OPTIONS<DOM> & HTMLDOMSTRINGS_OPTIONS<DOM>> & {
       config: { locale: string };
-    };
+    }) | DOC_TYPE<HTMLDocument<N<DOM>, T<DOM>, D<DOM>>>;
   loader: LOADER_TYPES & { config: { locale: string } };
 
   'mml-chtml': COMBINED<
