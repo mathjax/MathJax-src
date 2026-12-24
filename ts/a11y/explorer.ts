@@ -197,17 +197,15 @@ export function ExplorerMathItemMixin<B extends Constructor<HTMLMATHITEM>>(
      */
     public attachSpeech(document: ExplorerMathDocument) {
       super.attachSpeech(document);
-      this.outputData.speechPromise
-        ?.then(() => this.explorers.speech.attachSpeech())
-        ?.then(() => {
-          if (this.explorers?.speech) {
-            this.explorers.speech.restarted = this.refocus;
-          }
-          this.refocus = null;
-          if (this.explorers) {
-            this.explorers.restart();
-          }
-        });
+      this.outputData.speechPromise?.then(() => {
+        const speech = this.explorers?.speech;
+        if (speech) {
+          speech.attachSpeech();
+          speech.restarted = this.refocus;
+        }
+        this.refocus = null;
+        this.explorers?.restart();
+      });
     }
 
     /**
