@@ -399,9 +399,11 @@ export class ComplexityVisitor extends MmlVisitor {
    * @returns {number}       The complexity of the node (if collapsable, then the collapsed complexity)
    */
   public getComplexity(node: MmlNode): number {
-    const collapsed = node.getProperty(PROP.COMPLEXITY);
+    const collapsed = node.getProperty(PROP.COMPLEXITY) != null;
     return (
-      collapsed != null ? collapsed : node.attributes.get(DATA.COMPLEXITY)
+      collapsed
+        ? 3 * this.complexity.text + this.complexity.token // complexity of collapsed node
+        : node.attributes.get(DATA.COMPLEXITY)
     ) as number;
   }
 
