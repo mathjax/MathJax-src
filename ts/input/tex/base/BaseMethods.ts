@@ -1038,11 +1038,11 @@ const BaseMethods: { [key: string]: ParseMethod } = {
     }
     while (attr !== '') {
       const match = attr.match(
-        /^([a-z]+)\s*=\s*('[^'\n]*'|"[^"\n]*"|[^ ,\n]*)[\s\n]*,?[\s\n]*/i
+        /^([a-z]+)\s*=\s*('[^'\n]*'|"[^"\n]*"|[^ ,\n]*)\s*,?\s*/i
       );
       if (!match) {
         // @test Token Invalid Attribute
-        texError(COMPONENT, 'InvalidMathMLAttr', attr.split(/[\s\n=]/)[0]);
+        texError(COMPONENT, 'InvalidMathMLAttr', attr.split(/[\s=]/)[0]);
       }
       if (!node.attributes.hasDefault(match[1]) && !MmlTokenAllow[match[1]]) {
         // @test Token Unknown Attribute, Token Wrong Attribute

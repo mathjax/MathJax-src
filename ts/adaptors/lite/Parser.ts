@@ -194,7 +194,7 @@ export class LiteParser implements MinDOMParser<LiteDocument> {
     //
     // Get the child to be added to the node
     //
-    const kind = tag.match(/<(.*?)[\s\n>/]/)[1].toLowerCase();
+    const kind = tag.match(/<(.*?)[\s>/]/)[1].toLowerCase();
     const child = adaptor.node(kind) as LiteElement;
     //
     // Split out the tag attributes as an array of space, name, value1, value3, value3,
@@ -202,7 +202,7 @@ export class LiteParser implements MinDOMParser<LiteDocument> {
     //   that come from matching quoted strings with ' (value1), " (value2) or no quotes (value3).
     //
     const attributes = tag
-      .replace(/^<.*?[\s\n>]/, '')
+      .replace(/^<.*?[\s>]/, '')
       .split(PATTERNS.attrsplit);
     //
     // If the tag was complete (it ends with > or has no attributes)
