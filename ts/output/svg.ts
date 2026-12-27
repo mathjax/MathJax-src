@@ -342,14 +342,14 @@ export class SVG<N, T, D> extends CommonOutputJax<
     const [svg, g] = this.createSVG(h, d, w);
     if (pwidth) {
       //
-      // Use width 100% with no viewbox, and instead scale and translate to achieve the same result
+      // Use width 100% with no viewBox, and instead scale and translate to achieve the same result
       //
       const adaptor = this.adaptor;
       adaptor.setStyle(svg, 'min-width', adaptor.getStyle(svg, 'width'));
       adaptor.setAttribute(svg, 'width', pwidth);
       adaptor.setAttribute(
         svg,
-        'data-mjx-viewBox',
+        'data-mjx-viewbox',
         adaptor.getAttribute(svg, 'viewBox')
       );
       adaptor.removeAttribute(svg, 'viewBox');

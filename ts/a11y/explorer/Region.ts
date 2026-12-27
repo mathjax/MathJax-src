@@ -914,7 +914,7 @@ export class HoverRegion extends AbstractRegion<HTMLElement> {
     (mjx.firstChild as HTMLElement).setAttribute('transform', 'scale(1, -1)');
     const W = parseFloat(
       (
-        mjx.getAttribute('viewBox') || mjx.getAttribute('data-mjx-viewBox')
+        mjx.getAttribute('viewBox') || mjx.getAttribute('data-mjx-viewbox')
       ).split(/ /)[2]
     );
     const w = parseFloat(mjx.style.minWidth || mjx.getAttribute('width'));
