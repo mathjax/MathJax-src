@@ -1913,16 +1913,14 @@ export class Menu {
    */
   public languageSubmenu(): object[] {
     return [
-      ...(locales as [string, string][]).map(
-        ([locale, name]) => {
-          return {
-            type: 'radio',
-            id: locale,
-            content: `${name} (${locale})`,
-            variable: 'locale',
-          };
-        }
-      )
+      ...(locales as [string, string][]).map(([locale, name]) => {
+        return {
+          type: 'radio',
+          id: locale,
+          content: `${name} (${locale})`,
+          variable: 'locale',
+        };
+      }),
     ];
   }
 
