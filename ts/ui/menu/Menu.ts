@@ -1014,13 +1014,13 @@ export class Menu {
    * @returns {any}           The value of the option
    */
   protected getA11y(option: string): any {
+    const options = this.document.options as any;
     if (MathJax._?.a11y?.explorer) {
-      const options = this.document.options as any;
       if (options.a11y[option] !== undefined) {
         return options.a11y[option];
       }
-      return options.sre[option];
     }
+    return options.sre?.[option];
   }
 
   /*======================================================================*/
