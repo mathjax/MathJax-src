@@ -201,9 +201,7 @@ export class LiteParser implements MinDOMParser<LiteDocument> {
     //   where value1, value2, and value3 are the value of the node (only one is defined)
     //   that come from matching quoted strings with ' (value1), " (value2) or no quotes (value3).
     //
-    const attributes = tag
-      .replace(/^<.*?[\s>]/, '')
-      .split(PATTERNS.attrsplit);
+    const attributes = tag.replace(/^<.*?[\s>]/, '').split(PATTERNS.attrsplit);
     //
     // If the tag was complete (it ends with > or has no attributes)
     //
