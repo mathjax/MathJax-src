@@ -2967,7 +2967,9 @@ exports[`Ams symbols Delimiters 1`] = `
 exports[`Ams symbols Limits 1`] = `
 "<math xmlns="http://www.w3.org/1998/Math/MathML" data-latex="\\injlim \\projlim \\varliminf \\varlimsup \\varinjlim \\varprojlim" display="block">
   <mo data-mjx-texclass="OP" movablelimits="true" data-latex="\\injlim">inj&#x2006;lim</mo>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
   <mo data-mjx-texclass="OP" movablelimits="true" data-latex="\\projlim">proj&#x2006;lim</mo>
+  <mo data-mjx-texclass="NONE">&#x2061;</mo>
   <mrow data-mjx-texclass="OP" data-latex="\\mathop{\\underline{\\mmlToken{mi}{lim}}}">
     <munder data-latex="\\underline{\\mmlToken{mi}{lim}}">
       <mi data-latex="\\mmlToken{mi}{lim}">lim</mi>

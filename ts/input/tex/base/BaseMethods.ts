@@ -596,7 +596,7 @@ const BaseMethods: { [key: string]: ParseMethod } = {
       },
       id
     );
-    parser.Push(mml);
+    parser.Push(parser.itemFactory.create('fn', mml));
   },
 
   /**
