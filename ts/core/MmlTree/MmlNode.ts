@@ -406,6 +406,7 @@ export abstract class AbstractMmlNode
     fullErrors: false,
     fixMmultiscripts: true,
     fixMtables: true,
+    fixSemantics: false,
   };
 
   /*

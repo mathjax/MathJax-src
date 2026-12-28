@@ -50,7 +50,7 @@ import {
 } from '../../../core/MmlTree/MmlNodes/semantics.js';
 import { XMLNode } from '../../../core/MmlTree/MmlNode.js';
 import { StyleJson } from '../../../util/StyleJson.js';
-import { StyleList } from '../../../util/Styles.js';
+import { StyleList, Styles } from '../../../util/Styles.js';
 
 export type FontStyles = {
   'font-family': string;
@@ -182,17 +182,24 @@ export const ChtmlAnnotation = (function <N, T, D>(): ChtmlWrapperClass<
     /**
      * @override
      */
-    public toCHTML(parents: N[]) {
-      // FIXME:  output as plain text
-      super.toCHTML(parents);
+    constructor(factory: any, node: MmlNode, parent: any = null) {
+      super(factory, node, parent);
+      this.variant = '-explicitFont';
+      this.styles = new Styles(
+        `font-family: ${this.jax.font.options.unknownFamily}`
+      );
     }
 
     /**
      * @override
      */
-    public computeBBox() {
-      // FIXME:  compute using the DOM, if possible
-      return this.bbox;
+    public toCHTML(parents: N[]) {
+      const chtml = this.standardChtmlNodes(parents);
+      for (const child of this.childNodes) {
+        if (child.kind === 'text') {
+          child.toCHTML(chtml);
+        }
+      }
     }
   };
 })<any, any, any>();

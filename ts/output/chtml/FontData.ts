@@ -95,7 +95,10 @@ export type OPTIONS = {
   fontURL: string; //   The URL where the font woff2 files are
 };
 
-export interface CHTML_FONT_OPTIONS extends OPTIONS, FONTDATA_OPTIONS {}
+export interface CHTML_FONT_OPTIONS extends OPTIONS, FONTDATA_OPTIONS {
+  adaptiveCSS: boolean;
+  mathmlSpacing: boolean;
+}
 
 const options: OPTIONS = {
   fontURL: './chtml/woff2',
@@ -148,10 +151,10 @@ export class ChtmlFontData extends FontData<
 
   /***********************************************************************/
 
-  public options: CHTML_FONT_OPTIONS & {
-    adaptiveCSS: boolean;
-    mathmlSpacing: boolean;
-  };
+  /**
+   * @override
+   */
+  public options: CHTML_FONT_OPTIONS;
 
   /**
    * Data about the characters used (for adaptive CSS)

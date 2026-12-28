@@ -160,9 +160,11 @@ export class MathML<N, T, D> extends AbstractInputJax<
    */
   public setFilters(
     filterAttribute: (name: string, value: string) => string,
-    filterClassList: (list: string[]) => string[]
+    filterClassList: (list: string[]) => string[],
+    fixSemantics: boolean = true
   ): void {
     this.mathml.setFilters(filterAttribute, filterClassList);
+    this.mathml.options.verify.fixSemantics = fixSemantics;
   }
 
   /**
