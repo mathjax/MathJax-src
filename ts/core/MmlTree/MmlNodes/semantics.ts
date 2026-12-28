@@ -68,21 +68,23 @@ export class MmlSemantics extends AbstractMmlBaseNode {
    * @override
    */
   public verifyChildren(options: PropertyList) {
-    if (!options.fixSemantics) {
-      super.verifyChildren(options);
-      return;
-    }
-    const first = this.childNodes[0];
-    if (!first || first?.isKind('annotation-xml')) {
-      const mi = this.factory.create('mtext');
-      mi.parent = this;
-      this.childNodes.unshift(mi);
-    }
-    for (let i = 1; i < this.childNodes.length; ++i) {
-      if (!this.childNodes[i].isKind('annotation-xml')) {
-        this.childNodes.splice(i, 1);
+    if (options.fixSemantics || options.removeAnnotations) {
+      const first = this.childNodes[0];
+      if (!first || first?.isKind('annotation-xml')) {
+        const mi = this.factory.create('mrow');
+        mi.parent = this;
+        this.childNodes.unshift(mi);
+      }
+      let i = 1;
+      while (i < this.childNodes.length) {
+        if (options.removeAnnotations || !this.childNodes[i].isKind('annotation-xml')) {
+          this.childNodes.splice(i, 1);
+        } else {
+          i++;
+        }
       }
     }
+    super.verifyChildren(options);
   }
 }
 

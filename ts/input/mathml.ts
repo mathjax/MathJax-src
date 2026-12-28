@@ -157,6 +157,7 @@ export class MathML<N, T, D> extends AbstractInputJax<
    *
    * @param {(string, string) => string} filterAttribute     The function to filter attributes
    * @param {(list: string[]) => string[]} filterClassList   The function to filter classes
+   * @param {boolean} fixSemantics                           True to verify children of semantics
    */
   public setFilters(
     filterAttribute: (name: string, value: string) => string,
@@ -165,6 +166,7 @@ export class MathML<N, T, D> extends AbstractInputJax<
   ): void {
     this.mathml.setFilters(filterAttribute, filterClassList);
     this.mathml.options.verify.fixSemantics = fixSemantics;
+    this.mathml.options.verify.removeAnnotations = !this.mathml.options.allowHtmlInTokenNodes;
   }
 
   /**
