@@ -58,7 +58,7 @@ export const WSC = ['width', 'style', 'color'];
  * @returns {string[]}   Array of parts of the style (separated by spaces)
  */
 function splitSpaces(text: string): string[] {
-  const parts = text.split(/((?:'[^'\n]*'|"[^"\n]*"|,[\s\n]|[^\s\n])*)/g);
+  const parts = text.split(/((?:'[^'\n]*'|"[^"\n]*"|,\s|\S)*)/g);
   const split = [] as string[];
   while (parts.length > 1) {
     parts.shift();
@@ -366,9 +366,9 @@ export class Styles {
   public static pattern: { [name: string]: RegExp } = {
     sanitize: /['";]/,
     value:
-      /^((:?'(?:\\.|[^'])*(?:'|$)|"(?:\\.|[^"])*(?:"|$)|\n|\\.|[^'";])*?)[\s\n]*(?:;|$).*/,
+      /^((:?'(?:\\.|[^'])*(?:'|$)|"(?:\\.|[^"])*(?:"|$)|\n|\\.|[^'";])*?)\s*(?:;|$).*/,
     style:
-      /([-a-z]+)[\s\n]*:[\s\n]*((?:'(?:\\.|[^'])*(?:'|$)|"(?:\\.|[^"])*(?:"|$)|\n|\\.|[^'";])*?)[\s\n]*(?:;|$)/g,
+      /([-a-z]+)\s*:\s*((?:'(?:\\.|[^'])*(?:'|$)|"(?:\\.|[^"])*(?:"|$)|\n|\\.|[^'";])*?)\s*(?:;|$)/g,
     comment: /\/\*[^]*?\*\//g,
   };
 
@@ -645,7 +645,7 @@ export class Styles {
       .split(PATTERN.style);
     while (parts.length > 1) {
       const [space, name, value] = parts.splice(0, 3);
-      if (space.match(/[^\s\n;]/)) return;
+      if (space.match(/[^\s;]/)) return;
       this.set(name, value);
     }
   }

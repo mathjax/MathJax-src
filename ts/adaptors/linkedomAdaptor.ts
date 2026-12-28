@@ -49,7 +49,7 @@ export class LinkedomAdaptor extends NodeMixin<
     //
     //  Make sure the text string has nodes (in particular, it can't be empty)
     //
-    if (!text.match(/^(?:\s|\n)*</)) text = '<html>' + text + '</html>';
+    if (!text.match(/^\s*</)) text = '<html>' + text + '</html>';
     return this.parser.parseFromString(text, format);
   }
 
