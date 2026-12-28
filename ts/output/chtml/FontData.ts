@@ -250,11 +250,7 @@ export class ChtmlFontData extends FontData<
     }
     const css = {};
     const styles = new StyleJsonSheet();
-    CLASS.addDynamicFontCss(
-      css,
-      data.fonts,
-      data.fontURL
-    );
+    CLASS.addDynamicFontCss(css, data.fonts, data.fontURL);
     styles.addStyles(css);
     return styles.getStyleRules();
   }
