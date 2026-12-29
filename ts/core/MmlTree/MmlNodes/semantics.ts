@@ -63,6 +63,30 @@ export class MmlSemantics extends AbstractMmlBaseNode {
   public get notParent() {
     return true;
   }
+
+  /**
+   * @override
+   */
+  public verifyChildren(options: PropertyList) {
+    if (options.fixSemantics || options.removeAnnotations) {
+      const first = this.childNodes[0];
+      if (!first || first?.isKind('annotation-xml')) {
+        const mi = this.factory.create('mrow');
+        mi.parent = this;
+        this.childNodes.unshift(mi);
+      }
+      if (options.removeAnnotations) {
+        this.childNodes.splice(1, this.childNodes.length - 1);
+      } else {
+        for (let i = 0; i < this.childNodes.length; ++i) {
+          while (!this.childNodes[i].isKind('annotation-xml')) {
+            this.childNodes.splice(i, 1);
+          }
+        }
+      }
+    }
+    super.verifyChildren(options);
+  }
 }
 
 /*****************************************************************/
@@ -88,6 +112,17 @@ export class MmlAnnotationXML extends AbstractMmlNode {
    */
   public get kind() {
     return 'annotation-xml';
+  }
+
+  /**
+   * @override
+   */
+  public verifyChildren(options: PropertyList) {
+    if (!this.parent?.isKind('semantics')) {
+      this.mError('MML/semanticsChild', [this.kind], options, true);
+      return;
+    }
+    super.verifyChildren(options);
   }
 
   /**

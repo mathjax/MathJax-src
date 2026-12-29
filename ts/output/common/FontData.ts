@@ -713,7 +713,7 @@ export class FontData<
   /**
    * The font options
    */
-  protected options: FONTDATA_OPTIONS;
+  public options: FONTDATA_OPTIONS;
 
   /**
    * The actual variant information for this font

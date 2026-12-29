@@ -32,6 +32,7 @@
   "MML/mtableChildren": "Children of '%1' must be mtr or mlabeledtr",
   "MML/mtrChild": "%1 can only be a child of an mtr or mlabeledtr",
   "MML/mtrChildren": "Children of '%1' must be mtd",
+  "MML/semanticsChild": "%1 can only be a child of a semantics node",
   "NoAsync": "Can't load '%1': No %2 method specified",
   "NoVersionFor": "No version information available for component '%1'",
   "Option/Invalid": "Invalid option '%1' (no default value).",

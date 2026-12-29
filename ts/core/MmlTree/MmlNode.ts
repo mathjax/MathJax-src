@@ -406,6 +406,8 @@ export abstract class AbstractMmlNode
     fullErrors: false,
     fixMmultiscripts: true,
     fixMtables: true,
+    fixSemantics: false,
+    removeAnnotations: false,
   };
 
   /*
@@ -1038,7 +1040,7 @@ export abstract class AbstractMmlNode
     options: PropertyList,
     short: boolean = false
   ): MmlNode {
-    if (this.parent && this.parent.isKind('merror')) {
+    if (!this.parent || !this.parent?.isKind('merror')) {
       return null;
     }
     const message = Locale.message(COMPONENT, id, ...args);

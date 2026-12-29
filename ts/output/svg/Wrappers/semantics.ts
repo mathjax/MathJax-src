@@ -50,7 +50,7 @@ import {
 } from '../../../core/MmlTree/MmlNodes/semantics.js';
 import { XMLNode } from '../../../core/MmlTree/MmlNode.js';
 import { StyleJson } from '../../../util/StyleJson.js';
-import { StyleList } from '../../../util/Styles.js';
+import { StyleList, Styles } from '../../../util/Styles.js';
 
 /*****************************************************************/
 /**
@@ -166,17 +166,24 @@ export const SvgAnnotation = (function <N, T, D>(): SvgWrapperClass<N, T, D> {
     /**
      * @override
      */
-    public toSVG(parents: N[]) {
-      // FIXME:  output as plain text
-      super.toSVG(parents);
+    constructor(factory: any, node: MmlNode, parent: any = null) {
+      super(factory, node, parent);
+      this.variant = '-explicitFont';
+      this.styles = new Styles(
+        `font-family: ${this.jax.font.options.unknownFamily}`
+      );
     }
 
     /**
      * @override
      */
-    public computeBBox() {
-      // FIXME:  compute using the DOM, if possible
-      return this.bbox;
+    public toSVG(parents: N[]) {
+      const chtml = this.standardSvgNodes(parents);
+      for (const child of this.childNodes) {
+        if (child.kind === 'text') {
+          child.toSVG(chtml);
+        }
+      }
     }
   };
 })<any, any, any>();
