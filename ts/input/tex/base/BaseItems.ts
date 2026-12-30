@@ -855,12 +855,14 @@ export class NotItem extends BaseItem {
     textNode = this.create('text', '\u29F8') as TextNode;
     const slash = this.create(
       'node',
-      'mi',
+      'mo',
       [],
-      { mathvariant: TexConstant.Variant.NORMAL },
+      { lspace: 0, rspace: 0 },
       textNode
     );
-    const paddedNode = this.create('node', 'mpadded', [slash], {
+    // Keep the slash's zero spacing from overriding the outer relation's spacing.
+    const empty = this.create('node', 'mi');
+    const paddedNode = this.create('node', 'mpadded', [empty, slash], {
       width: 0,
     });
     mml = this.create('node', 'TeXAtom', [paddedNode], {

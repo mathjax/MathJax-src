@@ -7198,7 +7198,8 @@ exports[`Negations Negation Large 1`] = `
 "<math xmlns="http://www.w3.org/1998/Math/MathML" data-latex=" \\not3" display="block">
   <mrow data-mjx-texclass="REL">
     <mpadded width="0">
-      <mi mathvariant="normal">&#x29F8;</mi>
+      <mi></mi>
+      <mo lspace="0" rspace="0">&#x29F8;</mo>
     </mpadded>
   </mrow>
   <mn data-latex="3">3</mn>
@@ -7209,7 +7210,8 @@ exports[`Negations Negation Left Paren 1`] = `
 "<math xmlns="http://www.w3.org/1998/Math/MathML" data-latex="\\not\\left(\\right." display="block">
   <mrow data-mjx-texclass="REL">
     <mpadded width="0">
-      <mi mathvariant="normal">&#x29F8;</mi>
+      <mi></mi>
+      <mo lspace="0" rspace="0">&#x29F8;</mo>
     </mpadded>
   </mrow>
   <mrow data-mjx-texclass="INNER" data-latex="\\left(\\right.">
@@ -7223,6 +7225,38 @@ exports[`Negations Negation Simple 1`] = `
 "<math xmlns="http://www.w3.org/1998/Math/MathML" data-latex="a \\not= b" display="block">
   <mi data-latex="a">a</mi>
   <mo data-latex="=">&#x2260;</mo>
+  <mi data-latex="b">b</mi>
+</math>"
+`;
+
+exports[`Negations uses a math glyph for the negation overlay in a\\not\\mathrel{\\preceq}b 1`] = `
+"<math xmlns="http://www.w3.org/1998/Math/MathML" data-latex="a\\not\\mathrel{\\preceq}b" display="block">
+  <mi data-latex="a">a</mi>
+  <mrow data-mjx-texclass="REL">
+    <mpadded width="0">
+      <mi></mi>
+      <mo lspace="0" rspace="0">&#x29F8;</mo>
+    </mpadded>
+  </mrow>
+  <mrow data-mjx-texclass="REL" data-latex="\\mathrel{\\preceq}">
+    <mo data-latex="\\preceq">&#x2AAF;</mo>
+  </mrow>
+  <mi data-latex="b">b</mi>
+</math>"
+`;
+
+exports[`Negations uses a math glyph for the negation overlay in a\\not{\\preceq}b 1`] = `
+"<math xmlns="http://www.w3.org/1998/Math/MathML" data-latex="a\\not{\\preceq}b" display="block">
+  <mi data-latex="a">a</mi>
+  <mrow data-mjx-texclass="REL">
+    <mpadded width="0">
+      <mi></mi>
+      <mo lspace="0" rspace="0">&#x29F8;</mo>
+    </mpadded>
+  </mrow>
+  <mrow data-mjx-texclass="ORD" data-latex="{\\preceq}">
+    <mo data-latex="\\preceq">&#x2AAF;</mo>
+  </mrow>
   <mi data-latex="b">b</mi>
 </math>"
 `;
