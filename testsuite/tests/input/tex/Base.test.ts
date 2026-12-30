@@ -98,6 +98,13 @@ describe('Negations', () => {
     expect(tex2mml(' \\not3')).toMatchSnapshot();
   });
 
+  it.each(['\\not{\\preceq}', '\\not\\mathrel{\\preceq}'])(
+    'uses a math glyph for the negation overlay in %s',
+    (tex) => {
+      expect(tex2mml(tex)).toContain('<mi mathvariant="normal">&#x29F8;</mi>');
+    }
+  );
+
   it('Negation Left Paren', () => {
     expect(tex2mml('\\not\\left(\\right.')).toMatchSnapshot();
   });

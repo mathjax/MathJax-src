@@ -7198,7 +7198,7 @@ exports[`Negations Negation Large 1`] = `
 "<math xmlns="http://www.w3.org/1998/Math/MathML" data-latex=" \\not3" display="block">
   <mrow data-mjx-texclass="REL">
     <mpadded width="0">
-      <mtext>&#x29F8;</mtext>
+      <mi mathvariant="normal">&#x29F8;</mi>
     </mpadded>
   </mrow>
   <mn data-latex="3">3</mn>
@@ -7209,7 +7209,7 @@ exports[`Negations Negation Left Paren 1`] = `
 "<math xmlns="http://www.w3.org/1998/Math/MathML" data-latex="\\not\\left(\\right." display="block">
   <mrow data-mjx-texclass="REL">
     <mpadded width="0">
-      <mtext>&#x29F8;</mtext>
+      <mi mathvariant="normal">&#x29F8;</mi>
     </mpadded>
   </mrow>
   <mrow data-mjx-texclass="INNER" data-latex="\\left(\\right.">
