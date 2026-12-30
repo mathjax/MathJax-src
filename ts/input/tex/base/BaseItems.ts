@@ -853,16 +853,8 @@ export class NotItem extends BaseItem {
     }
     // @test Negation Large
     textNode = this.create('text', '\u29F8') as TextNode;
-    const slash = this.create(
-      'node',
-      'mo',
-      [],
-      { lspace: 0, rspace: 0 },
-      textNode
-    );
-    // Keep the slash's zero spacing from overriding the outer relation's spacing.
-    const empty = this.create('node', 'mi');
-    const paddedNode = this.create('node', 'mpadded', [empty, slash], {
+    const slash = this.create('node', 'mo', [], { rspace: 0 }, textNode);
+    const paddedNode = this.create('node', 'mpadded', [slash], {
       width: 0,
     });
     mml = this.create('node', 'TeXAtom', [paddedNode], {
