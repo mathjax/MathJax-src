@@ -853,8 +853,8 @@ export class NotItem extends BaseItem {
     }
     // @test Negation Large
     textNode = this.create('text', '\u29F8') as TextNode;
-    const mtextNode = this.create('node', 'mtext', [], {}, textNode);
-    const paddedNode = this.create('node', 'mpadded', [mtextNode], {
+    const slash = this.create('node', 'mo', [], { rspace: 0 }, textNode);
+    const paddedNode = this.create('node', 'mpadded', [slash], {
       width: 0,
     });
     mml = this.create('node', 'TeXAtom', [paddedNode], {
